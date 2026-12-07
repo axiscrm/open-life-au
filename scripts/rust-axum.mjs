@@ -128,9 +128,24 @@ function decodeLiteral(body) {
   return body.replace(/\\(.)/g, (_, c) => ({ n: "\n", r: "\r", t: "\t", 0: "\0" })[c] ?? c);
 }
 
+// The crate directory comes from the command line, and patch() rewrites a file inside it. Refuse
+// anything that is not a generated crate, and a models.rs that is a symlink or resolves outside the
+// crate, so a mistyped or hostile argument cannot redirect the write to some other file.
+function generatedModels(crateDir) {
+  const crate = fs.realpathSync(crateDir);
+  if (!fs.statSync(crate).isDirectory() || !fs.existsSync(path.join(crate, "Cargo.toml"))) {
+    throw new Error(`${crateDir} is not a generated crate: no Cargo.toml`);
+  }
+  const models = path.join(crate, "src", "models.rs");
+  if (!fs.lstatSync(models).isFile() || !fs.realpathSync(models).startsWith(crate + path.sep)) {
+    throw new Error(`${models} is not a regular file inside ${crate}`);
+  }
+  return models;
+}
+
 function patch(specPath, crateDir) {
   const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
-  const models = path.join(crateDir, "src", "models.rs");
+  const models = generatedModels(crateDir);
   let src = fs.readFileSync(models, "utf8");
 
   for (const { propertyName, mapping } of discriminators(spec)) {
