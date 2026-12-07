@@ -23,15 +23,20 @@ name: 📦 Release
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
+# Nothing by default. Each job asks for what it needs, so a publish job added later starts with no
+# write access rather than inheriting release-please's.
+permissions: {}
 
 jobs:
   release-please:
     name: 📦 Release Please
     runs-on: ubuntu-latest
+    # The least release-please can run with: contents to push the release branch and create the tags
+    # and releases, pull-requests to open the release PR and label it. No id-token: nothing here
+    # authenticates by OIDC.
+    permissions:
+      contents: write
+      pull-requests: write
     outputs:
       quoting_release_created: ${{ steps.release.outputs['domains/quoting--release_created'] }}
       quoting_tag_name: ${{ steps.release.outputs['domains/quoting--tag_name'] }}
