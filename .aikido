@@ -1,0 +1,4 @@
+autofix:
+  pr_config:
+    title_template: "fix(aikido): $MSG"
+    commit_template: "fix(aikido): $MSG"

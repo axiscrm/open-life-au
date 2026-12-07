@@ -55,7 +55,7 @@ jobs:
       # If release PRs ever become frequent enough for the click to grate, adding the App back is a
       # ten-minute change: mint a token with actions/create-github-app-token and pass it as `token`.
       - id: release
-        uses: googleapis/release-please-action@v4
+        uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 

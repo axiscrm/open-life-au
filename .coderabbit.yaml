@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Take every setting not named here from the CodeRabbit web UI. Without this,
+# the file would replace the UI settings with schema defaults.
+inheritance: true
+
+reviews:
+  auto_review:
+    # Review a PR once, when it opens, instead of again on every push. Each push
+    # counts against the per-user hourly review limit (Essentials plan), so fix
+    # rounds were burning it. Ask for a review of later pushes with a PR comment:
+    # "@coderabbitai review" (just the new commits) or "@coderabbitai full review".
+    auto_incremental_review: false
