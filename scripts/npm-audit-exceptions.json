@@ -6,8 +6,8 @@
       "advisory": "GHSA-qxc2-j82w-r537",
       "package": "@faker-js/faker",
       "severity": "high",
-      "reason": "Arbitrary code execution when the template string expanded by faker's `fake` helper is attacker-controlled. Patched in 10.5.0, and prism-http 5.16.0 is on 10.6.0; the flagged copy is the @faker-js/faker 5.5.3 pinned by postman-collection, which only expands Postman `{{$random*}}` variables and is never handed one of ours. An override cannot fix it: forcing a patched 10.x makes postman-collection throw at load, because its dynamic-variable table calls v5 namespaces (`faker.address.city` among 118 others) that v10 removed. Renewed 2026-10-28 after re-checking: postman-collection 5.3.1 still pins faker 5.5.3 and @stoplight/http-spec 7.1.0 is still the latest.",
-      "expires": "2026-12-27"
+      "reason": "Arbitrary code execution when the template string expanded by faker's `fake` helper is attacker-controlled. Patched in 10.5.0, and prism-http 5.16.0 is on 10.6.0; the flagged copy is the @faker-js/faker 5.5.3 pinned by postman-collection, which only expands Postman `{{$random*}}` variables and is never handed one of ours. An override cannot fix it: forcing a patched 10.x makes postman-collection throw at load, because its dynamic-variable table calls v5 namespaces (`faker.address.city` among 118 others) that v10 removed. Renewed 2026-12-18 after re-checking: postman-collection 5.3.1 (latest) still pins faker 5.5.3, @stoplight/http-spec 7.1.0 (latest) still depends on postman-collection ^4.1.3, and prism-cli 5.16.0 is still the latest.",
+      "expires": "2027-01-31"
     }
   ]
 }
